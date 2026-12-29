@@ -73,5 +73,5 @@ export function cardSpecs(p: Product): string[] {
     accessory: ["type", "compatibility"],
   };
   const specs = p.specs as unknown as Record<string, string>;
-  return keys[p.category].map((k) => specs[k]);
+  return keys[p.category].map((k) => specs[k]).filter(Boolean);
 }

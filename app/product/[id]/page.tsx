@@ -22,12 +22,26 @@ export default function ProductPage() {
     <div>
       <Link href="/" className="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-brand"><FiArrowLeft /> Back to shop</Link>
       <div className="grid gap-8 md:grid-cols-2">
-        <div className="grid h-72 place-items-center rounded-2xl bg-white text-7xl font-extrabold text-ink/15">{p.brand}</div>
+        {p.imageUrl ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={p.imageUrl}
+            alt={p.imageAlt ?? p.name}
+            className="h-72 w-full rounded-2xl bg-white object-cover md:h-96"
+          />
+        ) : (
+          <div className="grid h-72 place-items-center rounded-2xl bg-white text-7xl font-extrabold text-ink/15">{p.brand}</div>
+        )}
         <div>
           <p className="text-sm font-semibold text-brand">{CATEGORIES.find((c) => c.id === p.category)?.label} · {p.brand}</p>
           <h1 className="mt-1 break-words text-2xl font-extrabold sm:text-3xl">{p.name}</h1>
           <p className="mt-3 text-2xl font-extrabold">{naira(p.price)}</p>
           <p className="mt-1 text-sm text-ink/60">{p.stock} in stock</p>
+          {p.vendor && (
+            <p className="mt-1 text-sm text-ink/60">
+              Sold by <span className="font-semibold text-ink">{p.vendor.businessName}</span>
+            </p>
+          )}
 
           <div className="mt-5 flex items-center gap-3">
             <div className="flex items-center rounded-lg border border-ink/20 bg-white">

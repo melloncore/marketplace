@@ -14,7 +14,14 @@ export default function ProductCard({ p }: { p: Product }) {
   const Icon = ICONS[p.category];
   return (
     <div className="flex min-w-0 flex-col overflow-hidden rounded-xl border border-ink/10 bg-white">
-      <Link href={`/product/${p.id}`} className="grid h-40 place-items-center bg-ink/5 text-5xl text-ink/40"><Icon /></Link>
+      <Link href={`/product/${p.id}`} className="grid h-40 place-items-center overflow-hidden bg-ink/5 text-5xl text-ink/40">
+        {p.imageUrl ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={p.imageUrl} alt={p.imageAlt ?? p.name} className="h-full w-full object-cover" />
+        ) : (
+          <Icon />
+        )}
+      </Link>
       <div className="flex min-w-0 flex-1 flex-col gap-2 p-4">
         <p className="text-xs font-semibold text-brand">{p.brand}</p>
         <Link href={`/product/${p.id}`} className="break-words font-bold leading-snug hover:underline">{p.name}</Link>
